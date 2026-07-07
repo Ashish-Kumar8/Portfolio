@@ -1,0 +1,505 @@
+/* Custom Variable Properties for Aesthetic Theme */
+:root {
+    --bg-main: #0B0F19;         /* Premium deep tech dark blue-grey */
+    --bg-card: #131B2E;         /* Elevated card surface color */
+    --accent: #FF7A00;          /* Punchy, modern Java aesthetic orange */
+    --accent-glow: rgba(255, 122, 0, 0.15);
+    --text-white: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --border-color: #1F293D;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ========================================================
+   1. CORE LAYOUT ENGINE & CENTERING LOCKS
+   ======================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-main);
+    color: var(--text-white);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    
+    /* Global vertical centering alignment rail */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Base Section Rules - Explicitly forces everything down the absolute center line */
+section, header, footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Structural Layout Content Containers */
+.container {
+    width: 100%;
+    max-width: 1140px;
+    padding: clamp(60px, 10vw, 100px) 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Locks internal assets down the middle */
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Atmospheric Background Components */
+.grain-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(rgba(255,255,255,0.015) 1px, transparent 0);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.blob {
+    position: absolute;
+    width: min(300px, 60vw);
+    height: min(300px, 60vw);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 0;
+}
+.blob-1 { top: 10%; left: 0; }
+.blob-2 { bottom: 15%; right: 0; }
+
+/* ========================================================
+   2. GLOBAL TYPOGRAPHY & INTERACTIVE ASSETS
+   ======================================================== */
+h1, h2, h3, h4, .logo {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.section-title {
+    font-size: clamp(1.85rem, 5vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-align: center;
+    width: 100%;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    margin: 0 auto clamp(36px, 6vw, 48px) auto;
+    max-width: 600px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Symmetrical Layout Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+    width: 100%; /* Sits symmetrically on small layouts */
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    box-shadow: 0 4px 14px var(--accent-glow);
+}
+.btn-primary:hover { background: #E06C00; transform: translateY(-2px); }
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-white);
+    border: 1px solid var(--border-color);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--accent); transform: translateY(-2px); }
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-white);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.btn-outline:hover { background: #FFFFFF; color: #0B0F19; border-color: #FFFFFF; transform: translateY(-2px); }
+
+/* ========================================================
+   3. NAVIGATION CONTAINER
+   ======================================================== */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1140px;
+    padding: 16px 24px;
+}
+
+.logo {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-white);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: none; /* Mobile menu active engine overlay */
+    flex-direction: column;
+    position: absolute;
+    top: 100%; left: 0; width: 100%;
+    background: rgba(11, 15, 25, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 24px;
+    gap: 20px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+    list-style: none;
+}
+
+.nav-links.active { display: flex; }
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 500;
+    display: block;
+}
+
+.mobile-nav-toggle {
+    display: block;
+    background: transparent;
+    border: none;
+    color: var(--text-white);
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px;
+}
+
+/* ========================================================
+   4. FIXED HERO COMPONENT
+   ======================================================== */
+.hero {
+    min-height: 100vh;
+    padding: 110px 24px 40px 24px;
+    width: 100%;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 800px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Locks layout straight down the middle */
+    justify-content: center;
+    text-align: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 122, 0, 0.08);
+    color: var(--accent);
+    border: 1px solid rgba(255, 122, 0, 0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.1rem, 6.5vw, 4rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.hero-content .highlight {
+    color: transparent;
+    background: linear-gradient(135deg, #FFF 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.hero-content h2 {
+    font-size: clamp(1.15rem, 3.5vw, 1.8rem);
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.hero-content p {
+    font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 36px;
+    width: 100%;
+}
+
+/* Call-to-action wrapper blocks */
+.hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px; /* Aligns neatly in a centered block column on phones */
+}
+
+/* ========================================================
+   5. ARCHITECTURAL SYMMETRICAL SECTIONS
+   ======================================================== */
+.about { border-top: 1px solid var(--border-color); }
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column layout default for centering */
+    gap: 20px;
+    width: 100%;
+}
+
+.about-text-card, .timeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: clamp(20px, 4vw, 36px);
+    border-radius: 14px;
+    width: 100%;
+}
+
+.about-text-card p {
+    color: var(--text-muted);
+    font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+    margin-bottom: 16px;
+    text-align: center; /* Fluid text alignment for clean mobile reading */
+}
+.about-text-card p:last-child { margin-bottom: 0; }
+
+.timeline-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centers cap icon & heading */
+    gap: 10px;
+    color: var(--accent);
+}
+
+.timeline-item {
+    border-left: 2px solid var(--border-color);
+    padding-left: 20px;
+    position: relative;
+    text-align: left;
+    max-width: 280px;
+    margin: 0 auto; /* Completely balances timeline trace in the center box */
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.timeline-date {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.timeline-item h4 { font-size: 1.05rem; margin: 4px 0 6px 0; }
+.timeline-institution { color: var(--text-muted); font-size: 0.9rem; }
+
+/* Grid Auto-Alignment Core Controllers */
+.skills-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Avoids grid structural shifts */
+    gap: 24px;
+    width: 100%;
+    max-width: 360px; /* Locks bounding boxes symmetrically on mobile viewports */
+}
+
+.skill-category-card, .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: clamp(22px, 5vw, 32px);
+    border-radius: 14px;
+    width: 100%;
+}
+
+.skill-category-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.tags-container, .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Keeps tag collections cleanly balanced */
+    gap: 8px;
+}
+
+.tag {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Feature Project Card Components */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.folder-icon { font-size: 1.75rem; color: var(--accent); }
+.project-links a { color: var(--text-muted); font-size: 1.15rem; margin-left: 12px; }
+
+.project-card h3 { font-size: 1.2rem; margin-bottom: 12px; text-align: center; }
+.project-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; text-align: center; }
+
+.project-tech span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+footer {
+    border-top: 1px solid var(--border-color);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    width: 100%;
+}
+
+/* ========================================================
+   6. RESPONSIVE MEDIA BREAKPOINTS (Tablets & Desktops)
+   ======================================================== */
+
+/* Tablet & Intermediate Devices (Portrait Viewports, Broader Screens) */
+@media (min-width: 650px) {
+    .hero-cta {
+        flex-direction: row; /* Transforms buttons into side-by-side splits */
+        flex-wrap: wrap;
+        max-width: 540px;
+    }
+    
+    .hero-cta a {
+        flex: 1 1 calc(50% - 12px);
+    }
+    
+    .skills-grid, .projects-grid {
+        grid-template-columns: repeat(2, 1fr); /* Forms stable 2-column matrices */
+        max-width: 720px;
+    }
+    
+    .about-text-card p {
+        text-align: left; /* Restores elegant text alignment for larger reading frames */
+    }
+}
+
+/* Professional Desktop Breakpoint Views */
+@media (min-width: 992px) {
+    .mobile-nav-toggle { display: none; }
+    
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        padding: 0;
+        background: transparent;
+        border: none;
+        width: auto;
+        gap: 32px;
+    }
+    
+    .nav-links a { font-size: 0.95rem; }
+    
+    .about-grid {
+        grid-template-columns: 1.3fr 1fr; /* Elegant side-by-side layout split */
+        gap: 32px;
+    }
+    
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr); /* Premium 3-column configuration */
+        max-width: 1140px;
+    }
+    
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr); /* Premium 3-column configuration */
+        max-width: 1140px;
+    }
+}

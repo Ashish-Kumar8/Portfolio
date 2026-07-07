@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ashish Kumar | Java Developer</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome for modern icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Background Aesthetic Elements -->
+    <div class="grain-overlay"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">Ashish</a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          class="mobile-nav-toggle"
+          aria-label="Toggle navigation"
+          onclick="
+            document.querySelector('.nav-links').classList.toggle('active')
+          "
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#home"
+              onclick="
+                document.querySelector('.nav-links').classList.remove('active')
+              "
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about"
+              onclick="
+                document.querySelector('.nav-links').classList.remove('active')
+              "
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#skills"
+              onclick="
+                document.querySelector('.nav-links').classList.remove('active')
+              "
+              >Skills</a
+            >
+          </li>
+          <li>
+            <a
+              href="#projects"
+              onclick="
+                document.querySelector('.nav-links').classList.remove('active')
+              "
+              >Projects</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+      <div class="hero-content">
+        <div class="badge">
+          <i class="fas fa-map-marker-alt"></i> Based in Delhi, India
+        </div>
+        <h1>Hi, I'm <span class="highlight">Ashish Kumar</span></h1>
+        <h2>Java Developer & Software Engineer</h2>
+        <p>
+          Crafting robust backend architectures with Java & Spring Boot, backed
+          by clean structural frontend skills. Focused on writing efficient,
+          scalable, and beautifully optimized code.
+        </p>
+
+        <!-- Hero CTAs with Verified Profiles -->
+        <div class="hero-cta">
+          <a
+            href="https://www.linkedin.com/in/ashish-kumar-809880376"
+            target="_blank"
+            class="btn btn-primary"
+            ><i class="fab fa-linkedin"></i> LinkedIn</a
+          >
+          <a
+            href="https://github.com/Ashish-Kumar8"
+            target="_blank"
+            class="btn btn-secondary"
+            ><i class="fab fa-github"></i> GitHub</a
+          >
+          <a href="mailto:orewa.ashish19@gmail.com" class="btn btn-secondary"
+            ><i class="fas fa-envelope"></i> Email Me</a
+          >
+          <a
+            href="https://drive.google.com/file/d/1iXS-McXkFx_wYmbHkQPp1iehsD2oS2j7/view"
+            target="_blank"
+            class="btn btn-outline"
+            ><i class="fas fa-file-alt"></i> Resume</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- About & Education Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-text-card">
+            <p>
+              I am a passionate developer deeply invested in backend systems,
+              object-oriented principles, and scalable architectures. I love
+              breaking down complex Data Structures & Algorithms puzzles just as
+              much as I enjoy assembling smooth web interactions.
+            </p>
+            <p>
+              Whether handling heavy multithreading operations in the core
+              engine or designing database schemas in PostgreSQL, I strive for
+              pure performance and engineering excellence.
+            </p>
+          </div>
+
+          <div class="timeline-card">
+            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+            <div class="timeline-item">
+              <span class="timeline-date">2023 — 2026</span>
+              <h4>Bachelor of Computer Applications (BCA)</h4>
+              <p class="timeline-institution">
+                Delhi Skill and Entrepreneurship University (DSEU)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Grid Section -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <h2 class="section-title">My Tech Stack</h2>
+        <p class="section-subtitle">
+          The tools, frameworks, and technologies I use to build robust
+          applications.
+        </p>
+
+        <div class="skills-grid">
+          <!-- Category 1: Backend -->
+          <div class="skill-category-card">
+            <h3>Backend & Core</h3>
+            <div class="tags-container">
+              <span class="tag"><i class="fab fa-java"></i> Core Java</span>
+              <span class="tag">Java 8 Features</span>
+              <span class="tag"
+                ><i class="fas fa-layer-group"></i> OOPs Concepts</span
+              >
+              <span class="tag"
+                ><i class="fas fa-code-branch"></i> Multithreading</span
+              >
+              <span class="tag"><i class="fas fa-leaf"></i> Spring Boot</span>
+              <span class="tag"><i class="fas fa-database"></i> JDBC</span>
+              <span class="tag"
+                ><i class="fas fa-project-diagram"></i> DSA</span
+              >
+            </div>
+          </div>
+
+          <!-- Category 2: Databases & Tools (UPDATED) -->
+          <div class="skill-category-card">
+            <h3>Databases & Version Control</h3>
+            <div class="tags-container">
+              <span class="tag"><i class="fas fa-server"></i> PostgreSQL</span>
+              <span class="tag"><i class="fas fa-tools"></i> Maven</span>
+              <span class="tag"
+                ><i class="fas fa-network-wired"></i> Web Fundamentals</span
+              >
+              <span class="tag"><i class="fab fa-git-alt"></i> Git</span>
+              <span class="tag"><i class="fab fa-github"></i> GitHub</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Frontend -->
+          <div class="skill-category-card">
+            <h3>Frontend Layout</h3>
+            <div class="tags-container">
+              <span class="tag"><i class="fab fa-html5"></i> HTML5</span>
+              <span class="tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+              <span class="tag"
+                ><i class="fab fa-bootstrap"></i> Bootstrap</span
+              >
+              <span class="tag">Tailwind CSS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Grid Section -->
+    <!-- ========================================================
+   PROJECTS SECTION
+   ======================================================== -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">
+          A showcase of some of my technical developments, backend
+          architectures, and mobile solutions.
+        </p>
+
+        <div class="projects-grid">
+          <!-- Card 1: MediVoice -->
+          <div class="project-card">
+            <div>
+              <div class="project-header">
+                <div class="folder-icon">
+                  <i class="far fa-folder"></i>
+                </div>
+                <div class="project-links">
+                  <!-- Both links route directly to GitHub as requested -->
+                  <a
+                    href="https://github.com/Ashish-Kumar8/MediVoice"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View Source"
+                    ><i class="fab fa-github"></i
+                  ></a>
+                  <a
+                    href="https://github.com/Ashish-Kumar8/MediVoice"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View Repository"
+                    ><i class="fas fa-external-link-alt"></i
+                  ></a>
+                </div>
+              </div>
+              <h3>MediVoice</h3>
+              <p>
+                An AI-powered Android application that analyzes medical reports
+                from images, providing simplified bilingual explanations
+                (Hindi/English) in real-time using Google Gemini API and a
+                secure Firebase backend.
+              </p>
+            </div>
+            <div class="project-tech">
+              <span>Java</span>
+              <span>Gemini API</span>
+              <span>Firebase Auth</span>
+              <span>Android SDK</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Emergency SOS App -->
+          <div class="project-card">
+            <div>
+              <div class="project-header">
+                <div class="folder-icon">
+                  <i class="far fa-folder"></i>
+                </div>
+                <div class="project-links">
+                  <!-- Both links route directly to GitHub as requested -->
+                  <a
+                    href="https://github.com/Ashish-Kumar8/Emergency-SOS-App"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View Source"
+                    ><i class="fab fa-github"></i
+                  ></a>
+                  <a
+                    href="https://github.com/Ashish-Kumar8/Emergency-SOS-App"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View Repository"
+                    ><i class="fas fa-external-link-alt"></i
+                  ></a>
+                </div>
+              </div>
+              <h3>Emergency SOS App</h3>
+              <p>
+                A safety-focused Android app utilizing
+                FusedLocationProviderClient and SensorEventListener to detect
+                physical impacts or shake triggers, automatically sending
+                real-time location metrics via SMS to emergency contacts.
+              </p>
+            </div>
+            <div class="project-tech">
+              <span>Java</span>
+              <span>SmsManager</span>
+              <span>Hardware Sensors</span>
+              <span>GPS Provider</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <p>
+          &copy; 2026 Ashish Kumar. Handcrafted backend-focused aesthetic
+          framework.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
